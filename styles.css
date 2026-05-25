@@ -1,37 +1,61 @@
 /* Base Styles */
-/* Changed font sizes from pixel values to rem units for improved scalability and accessibility. Added CSS variables for common font sizes used*/
-:root{
-  --size-20: 1.25rem;
-  --size-56: 3.5rem;
-  --size-22: 1.375rem;
-  --size-40: 2.5rem;
+/* Improved accessibility, spacing, hover feedback, and responsive behavior */
+:root {
   --size-18: 1.125rem;
+  --size-20: 1.25rem;
+  --size-22: 1.375rem;
   --size-28: 1.75rem;
+  --size-40: 2.5rem;
+  --size-56: 3.5rem;
+
+  --bg-page: #f3f6f9;
+  --bg-card: #ffffff;
+  --bg-soft: #eef6fc;
+  --bg-soft-2: #f9f9f9;
+  --text-main: #333333;
+  --text-muted: #5a5a5a;
+  --brand: #2b9af3;
+  --brand-dark: #1663b3;
+  --shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+  --radius: 10px;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #f3f6f9;
-  color: #333;
+  background-color: var(--bg-page);
+  color: var(--text-main);
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: var(--size-20);  /* Increased base font size */
-  line-height: 1.8;  /* Adjusted line height for readability */
+  font-size: var(--size-20);
+  line-height: 1.7;
   margin: 0;
   padding: 20px;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Page Header */
 header {
   text-align: center;
-  padding: 30px;
-  background-color: #2b9af3;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, var(--brand), #4bb3ff);
   color: white;
-  border-bottom: 4px solid #1663b3;
+  border-bottom: 4px solid var(--brand-dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 h1 {
-  font-size: var(--size-56);  /* Increased font size for main title */
+  font-size: var(--size-56);
   font-weight: 700;
   margin: 0;
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
 /* Main Content */
@@ -39,15 +63,16 @@ main {
   max-width: 1100px;
   margin: 40px auto;
   padding: 30px;
-  background-color: white;
-  border-radius: 8px;
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 p {
   margin: 20px 0;
-  text-align: justify;
-  font-size: var(--size-22);  /* Increased paragraph font size */
+  text-align: left;
+  color: var(--text-muted);
+  font-size: var(--size-22);
 }
 
 /* Section Styling */
@@ -56,25 +81,26 @@ section {
 }
 
 h2 {
-  font-size: var(--size-40);  /* Increased font size for section titles */
-  font-weight: bold;
+  font-size: var(--size-40);
+  font-weight: 700;
   margin-bottom: 20px;
-  color: #1663b3;
-  border-bottom: 2px solid #2b9af3;
+  color: var(--brand-dark);
+  border-bottom: 2px solid var(--brand);
   padding-bottom: 10px;
+  letter-spacing: 0.2px;
 }
 
 /* Links Styling */
 a {
-  color: #2b9af3;
+  color: var(--brand);
   text-decoration: none;
   font-weight: 600;
-  font-size: var(--size-22);  /* Increased font size for links */
-  transition: color 0.3s ease, text-decoration 0.3s ease;
+  font-size: var(--size-22);
+  transition: color 0.25s ease, text-decoration 0.25s ease;
 }
 
 a:hover {
-  color: #104c80;
+  color: var(--brand-dark);
   text-decoration: underline;
 }
 
@@ -87,16 +113,18 @@ ul {
 
 li {
   margin: 15px 0;
-  padding: 12px;
-  background-color: #f9f9f9;
-  border-left: 4px solid #2b9af3;
-  border-radius: 6px;
-  transition: background-color 0.3s ease;
-  font-size: var(--size-22);  /* Increased font size for list items */
+  padding: 12px 14px;
+  background-color: var(--bg-soft-2);
+  border-left: 4px solid var(--brand);
+  border-radius: 8px;
+  font-size: var(--size-22);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 li:hover {
-  background-color: #eef6fc;
+  background-color: var(--bg-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
 }
 
 /* Code Blocks */
@@ -105,8 +133,8 @@ code {
   border-radius: 4px;
   color: #2b2b2b;
   font-family: Consolas, "Courier New", monospace;
-  padding: 6px 12px;
-  font-size: var(--size-18);  /* Increased font size for code */
+  padding: 4px 8px;
+  font-size: var(--size-18);
 }
 
 pre code {
@@ -131,12 +159,12 @@ pre code {
 
 /* Selected List Item */
 .markdown-body li.selected {
-  background-color: #eef6fc;
-  border-left: 4px solid #1663b3;
+  background-color: var(--bg-soft);
+  border-left: 4px solid var(--brand-dark);
 }
 
 .markdown-body li.selected a {
-  color: #1663b3;
+  color: var(--brand-dark);
 }
 
 .markdown-body li.selected a:hover {
@@ -146,30 +174,56 @@ pre code {
 /* Responsive Design */
 @media (max-width: 768px) {
   body {
-      padding: 10px;
+    padding: 10px;
+    font-size: var(--size-18);
+  }
+
+  header {
+    padding: 22px 14px;
   }
 
   h1 {
-      font-size: var(--size-40);  /* Adjusted for mobile */
+    font-size: var(--size-40);
   }
 
   h2 {
-      font-size: var(--size-28);  /* Adjusted for mobile */
+    font-size: var(--size-28);
   }
 
   p {
-      font-size: var(--size-20);  /* Adjusted for mobile */
+    font-size: var(--size-20);
   }
 
   main {
-      padding: 15px;
+    padding: 18px;
+    margin: 24px auto;
   }
 
   a {
-      font-size: var(--size-20);  /* Adjusted for mobile */
+    font-size: var(--size-20);
   }
 
   li {
-      font-size: var(--size-20);  /* Adjusted for mobile */
+    font-size: var(--size-20);
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  p,
+  a,
+  li {
+    font-size: 1rem;
+  }
+
+  main {
+    padding: 14px;
   }
 }
